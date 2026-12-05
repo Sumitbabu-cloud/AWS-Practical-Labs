@@ -15,19 +15,12 @@ Learning cloud engineering is much easier when every concept is backed by real, 
 
 ---
 
-## Core Definitions
-
-### What is Cloud Computing?
-**Cloud computing** is the on-demand delivery of IT resources—such as virtual servers, storage, databases, networking, and software—over the internet with pay-as-you-go pricing. Instead of buying, powering, and maintaining physical computers yourself, you rent only what you need, when you need it, from a cloud provider's data centers.
-
 - **Key Benefits:** No upfront hardware cost, rapid provisioning in minutes, global reach, elastic scaling, and pay-only-for-what-you-use billing.
 - **Common Service Models:**
   - **IaaS (Infrastructure as a Service):** Rent virtual machines, storage, and networks (e.g., **Amazon EC2**, **EBS**, **VPC**).
   - **PaaS (Platform as a Service):** Deploy code without managing underlying servers or OS updates (e.g., **AWS Elastic Beanstalk**, **AWS Amplify**).
   - **SaaS (Software as a Service):** Ready-to-use applications accessed over the web.
 
-### What is AWS (Amazon Web Services)?
-**AWS (Amazon Web Services)** is Amazon's cloud computing platform offering 200+ services across compute, storage, databases, networking, security, DevOps, and AI. Resources are hosted inside geographically isolated **AWS Regions** (for example, Asia Pacific Sydney `ap-southeast-2`) made up of multiple **Availability Zones** for reliability and fault tolerance.
 
 ### Quick Glossary of Common Terms Used in These Labs
 
