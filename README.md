@@ -45,8 +45,7 @@ This table links every practical lab in this repository and will be updated as n
 
 | # | Practical Lab | Service / Area | Focus & Key Skills | Directory | Markdown Report | PDF Report | Screenshots |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **01** | Creation of EC2 Instance of Windows | Amazon EC2 (Compute) | Launch Windows Server 2025 (`t3.micro`), create `.pem` key pair, configure RDP/HTTP/HTTPS security group, decrypt password, connect via RDP, terminate instance | [01.Creation of EC2 Instance of Windows](./01.Creation%20of%20EC2%20Instance%20of%20Windows) | [practical-report.md](./01.Creation%20of%20EC2%20Instance%20of%20Windows/practical-report.md) | [practical-report.pdf](./01.Creation%20of%20EC2%20Instance%20of%20Windows/practical-report.pdf) | [37 Screenshots](./01.Creation%20of%20EC2%20Instance%20of%20Windows/screenshots) |
-| **02** | Creation of EC2 Instance of Linux | Amazon EC2 (Compute) | Launch Amazon Linux 2023 (`t3.micro`, `8 GiB`), configure SSH/HTTP/HTTPS security group, connect in browser via EC2 Instance Connect, switch to `root` (`sudo bash`), terminate instance | [2.Creation of EC2 Instance of Linux](./2.Creation%20of%20EC2%20Instance%20of%20Linux) | [practical-report.md](./2.Creation%20of%20EC2%20Instance%20of%20Linux/practical-report.md) | [practical-report.pdf](./2.Creation%20of%20EC2%20Instance%20of%20Linux/practical-report.pdf) | [31 Screenshots](./2.Creation%20of%20EC2%20Instance%20of%20Linux/screenshots) |
+| **01** | How to Create an EC2 Instance (Linux and Windows) – Lab 01 | Amazon EC2 (Compute) | **Part A — Windows Server 2025 (`t3.micro`, `30 GiB`, Figs 1–37):** RSA `.pem` key pair, stateful RDP/HTTP/HTTPS security group, password decryption, RDP session & termination.<br>**Part B — Amazon Linux 2023 (`t3.micro`, `8 GiB`, Figs 38–68):** AMI catalog, SSH/HTTP/HTTPS security group, browser SSH via EC2 Instance Connect, `sudo bash` root access & termination. | [1. Creation of EC2 Instance of Window and Linux](./1.%20Creation%20of%20EC2%20Instance%20of%20Window%20and%20Linux) | [practical-report.md](./1.%20Creation%20of%20EC2%20Instance%20of%20Window%20and%20Linux/practical-report.md) | [practical-report.pdf](./1.%20Creation%20of%20EC2%20Instance%20of%20Window%20and%20Linux/practical-report.pdf) | [68 Screenshots](./1.%20Creation%20of%20EC2%20Instance%20of%20Window%20and%20Linux/screenshots) |
 
 ---
 
@@ -69,20 +68,16 @@ Each lab lives in its own folder at the repository root and follows a consistent
 ```text
 AWS-Practical-Labs/
 ├── README.md
-├── 01.Creation of EC2 Instance of Windows/
-│   ├── practical-report.md
-│   ├── practical-report.pdf
-│   └── screenshots/
-│       ├── 01.aws-console-home.png
-│       ├── ...
-│       └── 37.instance-state-terminated.png
-└── 2.Creation of EC2 Instance of Linux/
+└── 1. Creation of EC2 Instance of Window and Linux/
     ├── practical-report.md
     ├── practical-report.pdf
     └── screenshots/
-        ├── 01.search-ec2-service.png
+        ├── 01.aws-console-home.png
         ├── ...
-        └── 31.instance-state-terminated.png
+        ├── 37.instance-state-terminated.png
+        ├── 38.search-ec2-service.png
+        ├── ...
+        └── 68.instance-state-terminated.png
 ```
 
 ---
