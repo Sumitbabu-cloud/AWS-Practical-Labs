@@ -15,6 +15,9 @@ Learning cloud engineering is much easier when every concept is backed by real, 
 
 ---
 
+## Core Definitions
+
+### What is Cloud Computing?
 - **Key Benefits:** No upfront hardware cost, rapid provisioning in minutes, global reach, elastic scaling, and pay-only-for-what-you-use billing.
 - **Common Service Models:**
   - **IaaS (Infrastructure as a Service):** Rent virtual machines, storage, and networks (e.g., **Amazon EC2**, **EBS**, **VPC**).
@@ -36,6 +39,9 @@ Learning cloud engineering is much easier when every concept is backed by real, 
 | **Security Group** | A virtual firewall controlling which network traffic (such as RDP `3389`, SSH `22`, HTTP `80`, HTTPS `443`) can reach your instance. |
 | **RDP / SSH** | Remote connection protocols: **RDP** opens a graphical Windows desktop; **SSH** opens a Linux command-line terminal. |
 | **Stop vs. Terminate** | **Stop** shuts down an instance so you can restart it later; **Terminate** permanently deletes the instance and stops compute billing. |
+| **AWS IAM** | Identity and Access Management — AWS's global service for creating users/roles and controlling who can access which services. |
+| **IAM User & ARN** | A non-root identity created inside AWS for daily tasks, uniquely identified by an **ARN** (Amazon Resource Name). |
+| **IAM Policy** | A permission rule document (e.g., `AmazonEC2FullAccess`) attached to a user/group/role defining allowed or denied AWS actions. |
 
 ---
 
@@ -46,6 +52,7 @@ This table links every practical lab in this repository and will be updated as n
 | # | Practical Lab | Service / Area | Focus & Key Skills | Directory | Markdown Report | PDF Report | Screenshots |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **01** | How to Create an EC2 Instance (Linux and Windows) – Lab 01 | Amazon EC2 (Compute) | **Part A — Windows Server 2025 (`t3.micro`, `30 GiB`, Figs 1–37):** RSA `.pem` key pair, stateful RDP/HTTP/HTTPS security group, password decryption, RDP session & termination.<br>**Part B — Amazon Linux 2023 (`t3.micro`, `8 GiB`, Figs 38–68):** AMI catalog, SSH/HTTP/HTTPS security group, browser SSH via EC2 Instance Connect, `sudo bash` root access & termination. | [1. Creation of EC2 Instance of Window and Linux](./1.%20Creation%20of%20EC2%20Instance%20of%20Window%20and%20Linux) | [practical-report.md](./1.%20Creation%20of%20EC2%20Instance%20of%20Window%20and%20Linux/practical-report.md) | [practical-report.pdf](./1.%20Creation%20of%20EC2%20Instance%20of%20Window%20and%20Linux/practical-report.pdf) | [68 Screenshots](./1.%20Creation%20of%20EC2%20Instance%20of%20Window%20and%20Linux/screenshots) |
+| **02** | How to Create IAM Policy – Lab 02 | AWS IAM (Security & Access) | Creating an IAM user (`Sumit`), attaching `AmazonEC2FullAccess` directly, downloading `.csv` credentials, verifying EC2 allowed vs. IAM/Billing `Access denied` in a Private Window, detaching policy for instant revocation & deleting test user cleanly. | [2. How to create IAM policy](./2.%20How%20to%20create%20IAM%20policy) | [practical-report.md](./2.%20How%20to%20create%20IAM%20policy/practical-report.md) | [practical-report.pdf](./2.%20How%20to%20create%20IAM%20policy/practical-report.pdf) | [37 Screenshots](./2.%20How%20to%20create%20IAM%20policy/screenshots) |
 
 ---
 
@@ -68,16 +75,20 @@ Each lab lives in its own folder at the repository root and follows a consistent
 ```text
 AWS-Practical-Labs/
 ├── README.md
-└── 1. Creation of EC2 Instance of Window and Linux/
+├── 1. Creation of EC2 Instance of Window and Linux/
+│   ├── practical-report.md
+│   ├── practical-report.pdf
+│   └── screenshots/
+│       ├── 01.aws-console-home.png
+│       ├── ...
+│       └── 68.instance-state-terminated.png
+└── 2. How to create IAM policy/
     ├── practical-report.md
     ├── practical-report.pdf
     └── screenshots/
         ├── 01.aws-console-home.png
         ├── ...
-        ├── 37.instance-state-terminated.png
-        ├── 38.search-ec2-service.png
-        ├── ...
-        └── 68.instance-state-terminated.png
+        └── 37.iam-user-deleted-confirmation.png
 ```
 
 ---
@@ -85,5 +96,5 @@ AWS-Practical-Labs/
 ## Cloud Safety & Cost Best Practices
 
 - **Clean up after every lab:** Always **Stop** or **Terminate** practice EC2 instances when finished so Free Tier hours are not wasted and unwanted charges do not occur.
-- **Protect secrets:** Never reuse lab `.pem` private keys or passwords for real workloads, and avoid committing active credentials publicly.
+- **Protect secrets:** Never reuse lab `.pem` private keys, `.csv` credential exports, or passwords for real workloads, and avoid committing active credentials publicly.
 - **Restrict firewall rules in production:** Opening RDP (`3389`) or SSH (`22`) to `0.0.0.0/0` is shown only for temporary lab testing; always use **My IP** or secure bastion/SSM access for real environments.

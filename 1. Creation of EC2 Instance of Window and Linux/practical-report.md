@@ -28,18 +28,18 @@ This unified laboratory combines two foundational cloud compute exercises:
 
 The table below compares the exact cloud infrastructure specifications provisioned and verified across both Part A (Windows) and Part B (Linux).
 
-| Parameter | Part A: Windows EC2 Instance | Part B: Linux EC2 Instance |
+| Parameter & Short Meaning | Part A: Windows EC2 Instance | Part B: Linux EC2 Instance |
 | :--- | :--- | :--- |
-| **Region & AZ** | Asia Pacific (Sydney) — `ap-southeast-2` (`ap-southeast-2b`) | Asia Pacific (Sydney) — `ap-southeast-2` (`ap-southeast-2b`) |
-| **Instance Name & ID** | `Sumitvm windows` (`i-0176427b1a5a61173`) | `Sumitvm linux` (`i-02bd4fc5ca3796bbe`) |
-| **Amazon Machine Image (AMI)** | Microsoft Windows Server 2025 Base (`ami-08d277b5a24a92e6f`, 64-bit x86, Free tier eligible) | Amazon Linux 2023 kernel-6.18 AMI (`ami-07300d93018670078`, 64-bit x86, Free tier eligible) |
-| **Instance Type** | `t3.micro` (General-purpose, Free tier eligible) | `t3.micro` (General-purpose, Free tier eligible) |
-| **Root Storage (EBS)** | `30 GiB` | `8 GiB` |
-| **Authentication / Key Pair** | `Sumitvmwindowsa` (`RSA`, `.pem` file for password decryption) | Managed temporary SSH keys via EC2 Instance Connect |
-| **VPC & Subnet** | `vpc-0fc8d1055061cd86d` • `subnet-0912b7ca420c377dd` | `vpc-0fc8d1055061cd86d` • `subnet-0912b7ca420c377dd` |
-| **Firewall (Security Group)** | `launch-wizard-3` (`sg-006afd4d8443bec77`) — RDP (`3389`), HTTPS (`443`), HTTP (`80`) | `launch-wizard-5` (`sg-031e6dd1e9200a3ad`) — SSH (`22`), HTTPS (`443`), HTTP (`80`) |
-| **Network Addressing** | Public DNS: `ec2-13-236-195-18.ap-southeast-2.compute.amazonaws.com` • Private IP: `172.31.39.177` | Public IP: `16.179.154.155` • Private IP: `172.31.47.154` |
-| **Access Protocol & User** | RDP via `Sumitvm windows.rdp` • User: `Administrator` | Browser SSH (EC2 Instance Connect) • User: `ec2-user` (escalated via `sudo bash` to `root`) |
+| **Region & AZ**<br>_Geographic AWS location (Region) and isolated data center facility (Availability Zone)._ | Asia Pacific (Sydney) — `ap-southeast-2` (`ap-southeast-2b`) | Asia Pacific (Sydney) — `ap-southeast-2` (`ap-southeast-2b`) |
+| **Instance Name & ID**<br>_Custom label (Name tag) and unique AWS resource identifier for each VM._ | `Sumitvm windows` (`i-0176427b1a5a61173`) | `Sumitvm linux` (`i-02bd4fc5ca3796bbe`) |
+| **Amazon Machine Image (AMI)**<br>_Pre-configured OS template defining system software and boot configuration._ | Microsoft Windows Server 2025 Base (`ami-08d277b5a24a92e6f`, 64-bit x86, Free tier eligible) | Amazon Linux 2023 kernel-6.18 AMI (`ami-07300d93018670078`, 64-bit x86, Free tier eligible) |
+| **Instance Type**<br>_Virtual hardware size defining allocated vCPU, RAM, and network performance._ | `t3.micro` (General-purpose, Free tier eligible) | `t3.micro` (General-purpose, Free tier eligible) |
+| **Root Storage (EBS)**<br>_Persistent Elastic Block Store virtual hard disk holding the OS volume._ | `30 GiB` | `8 GiB` |
+| **Authentication / Key Pair**<br>_Cryptographic key credentials used to decrypt passwords or authenticate SSH._ | `Sumitvmwindowsa` (`RSA`, `.pem` file for password decryption) | Managed temporary SSH keys via EC2 Instance Connect |
+| **VPC & Subnet**<br>_Isolated Virtual Private Cloud network and IP subnet hosting the instance._ | `vpc-0fc8d1055061cd86d` • `subnet-0912b7ca420c377dd` | `vpc-0fc8d1055061cd86d` • `subnet-0912b7ca420c377dd` |
+| **Firewall (Security Group)**<br>_Stateful virtual firewall controlling allowed inbound ports and protocols._ | `launch-wizard-3` (`sg-006afd4d8443bec77`) — RDP (`3389`), HTTPS (`443`), HTTP (`80`) | `launch-wizard-5` (`sg-031e6dd1e9200a3ad`) — SSH (`22`), HTTPS (`443`), HTTP (`80`) |
+| **Network Addressing**<br>_Public endpoint (DNS/IP) for remote access and private internal VPC IP._ | Public DNS: `ec2-13-236-195-18.ap-southeast-2.compute.amazonaws.com` • Private IP: `172.31.39.177` | Public IP: `16.179.154.155` • Private IP: `172.31.47.154` |
+| **Access Protocol & User**<br>_Remote management protocol (RDP GUI / SSH shell) and default login account._ | RDP via `Sumitvm windows.rdp` • User: `Administrator` | Browser SSH (EC2 Instance Connect) • User: `ec2-user` (escalated via `sudo bash` to `root`) |
 
 ---
 
@@ -48,7 +48,7 @@ The table below compares the exact cloud infrastructure specifications provision
 ### Part A: Launching and Connecting to a Windows EC2 Instance (Figures 1–37)
 
 #### Step 1: Accessing the AWS Management Console and EC2 Dashboard
-The lab begins by logging into the AWS Management Console and selecting the Asia Pacific (Sydney) (`ap-southeast-2`) region from the top-right navigation bar. From the console home screen, "EC2" is searched in the top search bar, and *EC2 — Virtual Servers in the Cloud* is selected to open the Amazon EC2 dashboard.
+The lab begins by logging into the AWS Management Console and choosing any desired AWS Region from the top-right navigation bar (in this practical, **Asia Pacific (Sydney) (`ap-southeast-2`)** is selected). From the console home screen, "EC2" is searched in the top search bar, and *EC2 — Virtual Servers in the Cloud* is selected to open the Amazon EC2 dashboard.
 
 ![Figure 1: AWS Management Console Home showing global search bar and Regional session in ap-southeast-2](./screenshots/01.aws-console-home.png)
 
