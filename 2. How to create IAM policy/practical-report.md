@@ -2,7 +2,7 @@
 
 ---
 
-## 1. What is AWS IAM & What is an IAM Policy? (Simple English)
+## 1. What is AWS IAM & What is an IAM Policy?
 
 - **AWS IAM (Identity and Access Management):** IAM is the free security and access-control service inside AWS. It lets you control **who** can sign in to your AWS account (authentication) and **what** services or actions they are allowed to use (authorization).
 - **Root User vs. IAM User:**
@@ -34,7 +34,7 @@
 
 ---
 
-## 3. Step-by-Step Practical Guide (All 37 Screenshots in Ascending Order)
+## 3. Step-by-Step Practical Lab
 
 ---
 
