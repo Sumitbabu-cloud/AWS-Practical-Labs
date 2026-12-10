@@ -12,8 +12,6 @@
   - **AWS Managed Policies:** Pre-built policies created and maintained by AWS (for example, `AmazonEC2FullAccess` used in this lab).
   - **Customer Managed Policies:** Custom policies you write yourself for fine-grained company permissions.
   - **Inline Policies:** One-off policies embedded directly inside a single user or role.
-- **Principle of Least Privilege:** Always give a user **only the minimum permissions required** for their task — and remove policies or delete test accounts as soon as they are no longer needed.
-- **Global Service Scope:** Unlike EC2 (which is **Regional**), IAM is **Global** — users and policies work across every AWS Region in your account.
 
 ---
 
