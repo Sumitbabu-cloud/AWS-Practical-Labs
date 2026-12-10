@@ -52,7 +52,7 @@ This table links every practical lab in this repository and will be updated as n
 | # | Practical Lab | Service / Area | Focus & Key Skills | Directory | Markdown Report | PDF Report | Screenshots |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **01** | How to Create an EC2 Instance (Linux and Windows) – Lab 01 | Amazon EC2 (Compute) | **Part A — Windows Server 2025 (`t3.micro`, `30 GiB`, Figs 1–37):** RSA `.pem` key pair, stateful RDP/HTTP/HTTPS security group, password decryption, RDP session & termination.<br>**Part B — Amazon Linux 2023 (`t3.micro`, `8 GiB`, Figs 38–68):** AMI catalog, SSH/HTTP/HTTPS security group, browser SSH via EC2 Instance Connect, `sudo bash` root access & termination. | [1. Creation of EC2 Instance of Window and Linux](./1.%20Creation%20of%20EC2%20Instance%20of%20Window%20and%20Linux) | [practical-report.md](./1.%20Creation%20of%20EC2%20Instance%20of%20Window%20and%20Linux/practical-report.md) | [practical-report.pdf](./1.%20Creation%20of%20EC2%20Instance%20of%20Window%20and%20Linux/practical-report.pdf) | [68 Screenshots](./1.%20Creation%20of%20EC2%20Instance%20of%20Window%20and%20Linux/screenshots) |
-| **02** | How to Create IAM Policy – Lab 02 | AWS IAM (Security & Access) | Creating an IAM user (`Sumit`), attaching `AmazonEC2FullAccess` directly, downloading `.csv` credentials, verifying EC2 allowed vs. IAM/Billing `Access denied` in a Private Window, detaching policy for instant revocation & deleting test user cleanly. | [2. How to create IAM policy](./2.%20How%20to%20create%20IAM%20policy) | [practical-report.md](./2.%20How%20to%20create%20IAM%20policy/practical-report.md) | [practical-report.pdf](./2.%20How%20to%20create%20IAM%20policy/practical-report.pdf) | [37 Screenshots](./2.%20How%20to%20create%20IAM%20policy/screenshots) |
+| **02** | How to Create IAM Policy – Lab 02 | AWS IAM (Security & Access) | Creating an IAM user (`Sumit`), attaching `AmazonEC2FullAccess` directly, downloading `Sumit_credentials.csv`, verifying EC2 allowed vs. IAM/Billing `Access denied` in a Private Window, detaching policy for instant revocation & deleting test user cleanly (37 annotated screenshots with simple-English explanations). | [2. How to create IAM policy](./2.%20How%20to%20create%20IAM%20policy) | [practical-report.md](./2.%20How%20to%20create%20IAM%20policy/practical-report.md) | [practical-report.pdf](./2.%20How%20to%20create%20IAM%20policy/practical-report.pdf) | [37 Screenshots](./2.%20How%20to%20create%20IAM%20policy/screenshots) |
 
 ---
 
@@ -60,8 +60,8 @@ This table links every practical lab in this repository and will be updated as n
 
 As I continue learning AWS, labs in this repository will expand across core cloud domains:
 
-- **Compute (EC2):** Launching, connecting to, configuring, and terminating Windows and Linux instances; hosting basic web servers; AMI snapshots and EBS volumes.
-- **Identity & Access Management (IAM):** Creating IAM users, groups, roles, least-privilege policies, and MFA setup.
+- **Compute (EC2) — Lab 01 Completed:** Launching, connecting to, configuring, and terminating Windows (`RDP`) and Amazon Linux (`EC2 Instance Connect` / `sudo bash`) instances; future labs on web servers, AMI snapshots, and EBS volumes.
+- **Identity & Access Management (IAM) — Lab 02 Completed:** Creating IAM users, attaching AWS managed policies (`AmazonEC2FullAccess`), testing access boundaries (`EC2` allowed vs. `IAM` denied), instant policy revocation, and cleanup; future labs on IAM groups, roles, custom JSON policies, and MFA setup.
 - **Storage (S3 & EBS):** Creating S3 buckets, managing object permissions, versioning, lifecycle rules, and static website hosting.
 - **Networking (VPC):** Custom VPCs, public/private subnets, route tables, Internet Gateways, and Security Groups vs. Network ACLs.
 - **Databases, Scaling & Monitoring:** Amazon RDS setup, Application Load Balancers (ALB), Auto Scaling Groups, CloudWatch alarms, and AWS Lambda basics.
@@ -95,6 +95,6 @@ AWS-Practical-Labs/
 
 ## Cloud Safety & Cost Best Practices
 
-- **Clean up after every lab:** Always **Stop** or **Terminate** practice EC2 instances when finished so Free Tier hours are not wasted and unwanted charges do not occur.
+- **Clean up after every lab:** Always **Stop** or **Terminate** practice EC2 instances — and detach policies or delete temporary IAM test users — when finished so Free Tier hours are not wasted, unexpected charges do not occur, and no stale credentials remain.
 - **Protect secrets:** Never reuse lab `.pem` private keys, `.csv` credential exports, or passwords for real workloads, and avoid committing active credentials publicly.
 - **Restrict firewall rules in production:** Opening RDP (`3389`) or SSH (`22`) to `0.0.0.0/0` is shown only for temporary lab testing; always use **My IP** or secure bastion/SSM access for real environments.
