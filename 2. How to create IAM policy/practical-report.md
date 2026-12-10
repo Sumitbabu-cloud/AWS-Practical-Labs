@@ -36,7 +36,7 @@
 
 ---
 
-### Phase A: Navigating to IAM & Creating IAM User (Screenshots 1–13)
+### Phase A: Navigating to IAM & Creating IAM User
 
 #### 1. Open AWS Management Console Home
 
@@ -157,7 +157,7 @@
 
 ---
 
-### Phase B: Retrieving Credentials & Sign-In URL (Screenshots 14–19)
+### Phase B: Retrieving Credentials & Sign-In URL
 
 #### 14. Step 4: Retrieve Password & Download CSV Credentials
 
@@ -215,7 +215,7 @@
 
 ---
 
-### Phase C: Signing In as IAM User in a Private Window (Screenshots 20–25)
+### Phase C: Signing In as IAM User in a Private Window
 
 #### 20. Open a Private (Incognito) Browser Window
 
@@ -273,7 +273,7 @@
 
 ---
 
-### Phase D: Testing Policy Permissions — EC2 Allowed vs. IAM Denied (Screenshots 26–28)
+### Phase D: Testing Policy Permissions — EC2 Allowed vs. IAM Denied
 
 #### 26. Test EC2 Dashboard — Access Allowed by Policy
 
@@ -304,7 +304,7 @@
 
 ---
 
-### Phase E: Removing the Policy & Verifying Instant Revocation (Screenshots 29–33)
+### Phase E: Removing the Policy & Verifying Instant Revocation
 
 #### 29. Select AmazonEC2FullAccess & Click Remove
 
@@ -353,7 +353,7 @@
 
 ---
 
-### Phase F: Cleaning Up — Deleting the IAM User (Screenshots 34–37)
+### Phase F: Cleaning Up — Deleting the IAM User
 
 #### 34. Select IAM User Sumit for Deletion
 
